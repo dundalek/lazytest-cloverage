@@ -1,0 +1,3 @@
+/tmp
+.clj-kondo
+/target/coverage

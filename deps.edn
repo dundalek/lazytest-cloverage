@@ -1,0 +1,12 @@
+{:deps {io.github.noahtheduke/lazytest {:mvn/version "1.8.0"}
+        cloverage/cloverage {:mvn/version "1.2.4"}}
+ :aliases {:test {:main-opts ["-m" "lazytest.main"]}
+           :coverage {:extra-paths ["test"]
+                      ;; When running with -X we can provide reasonable defaults because we can merge options
+                      :exec-fn lazytest.cloverage/run
+                      ;; When using -M we can't provide defaults,
+                      ;; because arguments are not merged but all repeated occurences are collected
+                      :main-opts ["-m" "lazytest.cloverage"
+                                  "--src-ns-path" "src"
+                                  "--test-ns-path" "test"
+                                  "--test-ns-regex" ".*-test"]}}}
